@@ -1,0 +1,122 @@
+{
+  "tiers": {
+    "Silver": { "minimumScore": 0, "maximumScore": 7, "program": "Induction & Development", "price": 750, "durationDays": 30 },
+    "Gold": { "minimumScore": 8, "maximumScore": 14, "program": "Implementation & Growth", "price": 2500, "durationDays": 60 },
+    "Platinum": { "minimumScore": 15, "maximumScore": 20, "program": "Expansion & Excellence", "price": 6500, "durationDays": 90 }
+  },
+  "assessmentQuestions": [
+    {
+      "id": "mission-values",
+      "question": "How established are your mission, vision, and core values?",
+      "criteria": ["None have been established.", "Some elements exist, but are incomplete, informal, or inconsistently used.", "They are documented and actively guide the business."]
+    },
+    {
+      "id": "business-plan",
+      "question": "How established is your business plan and direction?",
+      "criteria": ["There is no written plan or clear direction.", "A plan or direction exists but is incomplete or not regularly used.", "A current plan is documented and used to guide decisions."]
+    },
+    {
+      "id": "target-market",
+      "question": "How well defined is your target customer and market?",
+      "criteria": ["Target customers and market have not been identified.", "Some target customers or market research have been identified, but are broad or incomplete.", "Target customers and market are clearly defined and used in business decisions."]
+    },
+    {
+      "id": "products-services",
+      "question": "How clearly are your products or services defined?",
+      "criteria": ["Offerings are not yet clearly defined.", "Some offerings are defined, but descriptions, pricing, or delivery need work.", "Offerings, pricing, and delivery are documented and consistently used."]
+    },
+    {
+      "id": "marketing-brand",
+      "question": "How established is your marketing and brand strategy?",
+      "criteria": ["There is no defined brand or marketing approach.", "Some branding or marketing activity exists, but it is informal or inconsistent.", "A documented brand and marketing strategy is actively used and reviewed."]
+    },
+    {
+      "id": "sales-process",
+      "question": "How established is your sales and customer acquisition process?",
+      "criteria": ["There is no repeatable sales or customer acquisition process.", "Some sales activities exist, but they are inconsistent or undocumented.", "A repeatable sales process is documented, used, and monitored."]
+    },
+    {
+      "id": "financial-management",
+      "question": "How established are your financial records and planning?",
+      "criteria": ["Financial records or planning are not maintained.", "Some records or budgets exist, but are incomplete or irregularly reviewed.", "Current financial records and budgets are maintained and reviewed regularly."]
+    },
+    {
+      "id": "operations",
+      "question": "How established are your operating procedures and delivery processes?",
+      "criteria": ["Core operations are not defined.", "Some processes exist, but are informal or inconsistently followed.", "Key processes are documented and consistently used."]
+    },
+    {
+      "id": "registration-compliance",
+      "question": "How established is your business registration and compliance setup?",
+      "criteria": ["Required setup has not been researched or completed.", "Some setup is complete or underway, but important items remain unclear or unfinished.", "Applicable registration and compliance requirements have been addressed and records are maintained."]
+    },
+    {
+      "id": "goals-measurement",
+      "question": "How established are your business goals and progress measures?",
+      "criteria": ["Written goals and progress measures are not in place.", "Some goals exist, but they are not specific or regularly reviewed.", "Specific goals and measures are documented and reviewed regularly."]
+    }
+  ],
+  "customerScore": {
+    "maximum": 10,
+    "interpretations": [
+      { "minimum": 0, "maximum": 3.9, "label": "Limited Profile Context" },
+      { "minimum": 4, "maximum": 5.9, "label": "Developing Profile Context" },
+      { "minimum": 6, "maximum": 7.9, "label": "Defined Profile Context" },
+      { "minimum": 8, "maximum": 10, "label": "Strong Profile Context" }
+    ],
+    "categories": [
+      {
+        "id": "businessSpecificity",
+        "label": "Business Specificity",
+        "maximum": 1.5,
+        "criteria": "Business description length earns 0.75 at 40+ characters and another 0.75 at 120+ characters."
+      },
+      {
+        "id": "businessIdentity",
+        "label": "Business Identity",
+        "maximum": 1.5,
+        "criteria": "Company name (0.4), organization type (0.2), website (0.2), city/state/ZIP together (0.2), and an exact six-digit 2022 NAICS code or full industry-title match (0.5)."
+      },
+      {
+        "id": "contactReadiness",
+        "label": "Contact Readiness",
+        "maximum": 1.5,
+        "criteria": "Contact name (0.5), valid-looking email (0.5), and a phone number with at least 7 digits (0.5)."
+      },
+      {
+        "id": "addonRequestClarity",
+        "label": "Add-on Request Clarity",
+        "maximum": 1.5,
+        "criteria": "At least one requested add-on (0.75) and goals/context of 30+ characters (0.75)."
+      },
+      {
+        "id": "contextConsistency",
+        "label": "Context and Consistency",
+        "maximum": 2.5,
+        "criteria": "Business description (0.75), goals/context (0.75), industry plus a stated need or requested service (0.5), and primary need plus goals/context (0.5). These are completeness proxies, not semantic contradiction detection."
+      },
+      {
+        "id": "profileCompleteness",
+        "label": "Profile Completeness",
+        "maximum": 2,
+        "criteria": "Eight essential details earn 0.25 each: company, industry, contact name, email, phone, substantive business description, substantive goals, and complete city/state/ZIP."
+      }
+    ]
+  },
+  "serviceCatalog": [
+    { "id": "business-plan", "name": "Business plan development", "category": "Business", "price": 900, "relatedServices": ["business-consulting", "financial-planning"], "description": "Develop or refine a documented business plan.", "isActive": true },
+    { "id": "business-consulting", "name": "Business consulting", "category": "Business", "price": 250, "relatedServices": ["business-plan", "operational-development"], "description": "Consulting engagement starting estimate; confirm scope and final quote.", "isActive": true },
+    { "id": "proposal-writing", "name": "Proposal writing", "category": "Business", "price": 450, "relatedServices": ["business-plan", "financial-planning"], "description": "Prepare a tailored business or funding proposal.", "isActive": true },
+    { "id": "financial-planning", "name": "Financial planning", "category": "Business", "price": 600, "relatedServices": ["business-plan", "operational-development"], "description": "Create practical financial plans, budgets, and projections.", "isActive": true },
+    { "id": "operational-development", "name": "Operational development", "category": "Business", "price": 750, "relatedServices": ["business-consulting", "financial-planning"], "description": "Document and improve core business operations.", "isActive": true },
+    { "id": "professional-development", "name": "Professional development", "category": "Business", "price": 300, "relatedServices": ["business-consulting"], "description": "Build professional and business-owner capabilities.", "isActive": true },
+    { "id": "registration-contracting", "name": "Business registration and contracting support", "category": "Business", "price": 350, "relatedServices": ["business-consulting", "proposal-writing"], "description": "Support business registration and contracting preparation; not legal advice.", "isActive": true },
+    { "id": "logo-design", "name": "Logo design", "category": "Marketing", "price": 500, "relatedServices": ["graphic-design", "website-development"], "description": "Create a distinctive visual identity mark.", "isActive": true },
+    { "id": "graphic-design", "name": "Graphic design", "category": "Marketing", "price": 250, "relatedServices": ["logo-design", "printed-materials"], "description": "Design branded visual assets; estimate per project.", "isActive": true },
+    { "id": "website-development", "name": "Website development", "category": "Marketing", "price": 1800, "relatedServices": ["logo-design", "social-media-management"], "description": "Build a business website; final scope determines quote.", "isActive": true },
+    { "id": "social-media-management", "name": "Social media management", "category": "Marketing", "price": 750, "relatedServices": ["marketing-campaigns", "graphic-design"], "description": "Starting estimate for social media planning and management.", "isActive": true },
+    { "id": "marketing-campaigns", "name": "Marketing campaigns", "category": "Marketing", "price": 1200, "relatedServices": ["social-media-management", "graphic-design"], "description": "Plan and launch a focused marketing campaign.", "isActive": true },
+    { "id": "printed-materials", "name": "Business cards and printed materials", "category": "Marketing", "price": 200, "relatedServices": ["graphic-design", "promotional-products"], "description": "Design and prepare business cards or printed collateral.", "isActive": true },
+    { "id": "promotional-products", "name": "Promotional products", "category": "Marketing", "price": 350, "relatedServices": ["printed-materials", "graphic-design"], "description": "Starting estimate for branded promotional product design and setup.", "isActive": true }
+  ]
+}
