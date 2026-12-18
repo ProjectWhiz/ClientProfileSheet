@@ -192,6 +192,36 @@ Deno.serve(async (req) => {
       return respond({ message: 'Employee account deleted.' })
     }
 
+    if (body.action === 'reset-password') {
+      const id = body.id
+      if (!id) throw new RequestError('Choose an employee account.')
+      if (id === authData.user.id) {
+        throw new RequestError('Use the password-change form to update your own password.')
+      }
+      if (typeof body.password !== 'string' || body.password.length < 12) {
+        throw new RequestError('The temporary password must be at least 12 characters.')
+      }
+
+      const { data: target, error: targetError } = await admin
+        .from('employee_profiles')
+        .select('id, is_owner')
+        .eq('id', id)
+        .maybeSingle()
+      if (targetError) throw targetError
+      if (!target) throw new RequestError('Employee account not found.', 404)
+      if (target.is_owner && !actor.is_owner) {
+        throw new RequestError('Only an owner can reset an owner password.', 403)
+      }
+
+      const { error } = await admin.auth.admin.updateUserById(id, {
+        password: body.password,
+      })
+      if (error) throw new RequestError(error.message, 400)
+      return respond({
+        message: 'Temporary password reset. Share it securely and have the employee change it after signing in.',
+      })
+    }
+
     throw new RequestError('Choose a supported employee account action.')
   } catch (error) {
     if (error instanceof RequestError) return respond({ error: error.message }, error.status)

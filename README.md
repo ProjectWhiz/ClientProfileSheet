@@ -181,7 +181,7 @@ Deploy the authenticated employee-account function:
 supabase functions deploy manage-employees
 ```
 
-The owner can create employee logins and optionally authorize selected employees to manage accounts. Account managers can create, update, and delete employee accounts but cannot grant account-management access. Employees can change their own password after signing in. Use a secure channel to deliver an initial password, and have the employee change it on first sign-in.
+Owners retain owner-only capabilities and can create employee logins or authorize selected employees as account managers. Account managers can create, update, and delete non-owner employee accounts and reset non-owner employee passwords, but cannot manage owner accounts or grant account-manager access. Password resets set a temporary password; share it through a secure channel and have the employee change it after signing in. Employees can also change their own password from the portal.
 
 Employees can read all completed client submissions; non-employee authenticated users cannot read them. Do not remove the employee checks or row-level security policies from the migration.
 

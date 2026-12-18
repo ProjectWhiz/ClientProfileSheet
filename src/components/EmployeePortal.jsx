@@ -46,6 +46,7 @@ function EmployeePortal({ onBackToRoles }) {
     canManageUsers: false,
   })
   const [employeeEdits, setEmployeeEdits] = useState({})
+  const [employeePasswordResets, setEmployeePasswordResets] = useState({})
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -57,6 +58,7 @@ function EmployeePortal({ onBackToRoles }) {
         setProfile(null)
         setSubmissions([])
         setEmployees([])
+        setEmployeePasswordResets({})
         setPageError('')
         setSession(nextSession)
       }
@@ -308,6 +310,29 @@ function EmployeePortal({ onBackToRoles }) {
     await manageEmployee({ action: 'delete', id: employee.id }, 'Employee account deleted.')
   }
 
+  const resetEmployeePassword = async (employee) => {
+    const newTemporaryPassword = employeePasswordResets[employee.id] || ''
+    setPageError('')
+    setNotice('')
+    if (newTemporaryPassword.length < 12) {
+      setPageError('The temporary password must be at least 12 characters.')
+      return
+    }
+
+    const updated = await manageEmployee({
+      action: 'reset-password',
+      id: employee.id,
+      password: newTemporaryPassword,
+    }, `Password reset for ${employee.email}. Share the temporary password securely.`)
+    if (updated) {
+      setEmployeePasswordResets((previous) => {
+        const next = { ...previous }
+        delete next[employee.id]
+        return next
+      })
+    }
+  }
+
   if (loading || (session?.user && !profile && !pageError)) {
     return (
       <main className="page-shell">
@@ -493,7 +518,7 @@ function EmployeePortal({ onBackToRoles }) {
               <section className="panel account-management">
                 <h2>Employee account management</h2>
                 <p className="section-description">
-                  Create accounts, update employee contact information, or remove access. Only the owner can grant account-management access.
+                  Create, update, or remove employee accounts and reset employee passwords. Only owners can grant account-manager access.
                 </p>
                 <form className="employee-create-form" onSubmit={createEmployee}>
                   <label>
@@ -533,7 +558,7 @@ function EmployeePortal({ onBackToRoles }) {
                           canManageUsers: event.target.checked,
                         }))}
                       />
-                      <span>Allow this employee to manage employee accounts</span>
+                      <span>Make this employee an account manager</span>
                     </label>
                   ) : null}
                   <div className="button-row">
@@ -576,7 +601,9 @@ function EmployeePortal({ onBackToRoles }) {
                             disabled={employee.is_owner && !profile.is_owner}
                           />
                         </label>
-                        {profile.is_owner ? (
+                        {employee.is_owner ? (
+                          <p>Owner</p>
+                        ) : profile.is_owner ? (
                           <label className="checkbox-item permission-option">
                             <input
                               type="checkbox"
@@ -592,17 +619,48 @@ function EmployeePortal({ onBackToRoles }) {
                         ) : (
                           <p>{employee.can_manage_users ? 'Account manager' : 'Employee'}</p>
                         )}
-                        <div className="button-row">
-                          <button type="submit" className="secondary" disabled={accountBusy}>Save</button>
-                          {!employee.is_owner ? (
-                            <button
-                              type="button"
-                              className="danger-button"
+                        {!employee.is_owner ? (
+                          <label>
+                            Temporary password (12+ characters)
+                            <input
+                              type="password"
+                              autoComplete="new-password"
+                              value={employeePasswordResets[employee.id] || ''}
+                              onChange={(event) => setEmployeePasswordResets((previous) => ({
+                                ...previous,
+                                [employee.id]: event.target.value,
+                              }))}
                               disabled={accountBusy || employee.id === session.user.id}
-                              onClick={() => deleteEmployee(employee)}
-                            >
-                              Delete
-                            </button>
+                            />
+                          </label>
+                        ) : null}
+                        <div className="button-row">
+                          <button
+                            type="submit"
+                            className="secondary"
+                            disabled={accountBusy || (employee.is_owner && !profile.is_owner)}
+                          >
+                            Save
+                          </button>
+                          {!employee.is_owner ? (
+                            <>
+                              <button
+                                type="button"
+                                className="secondary"
+                                disabled={accountBusy || employee.id === session.user.id}
+                                onClick={() => resetEmployeePassword(employee)}
+                              >
+                                Reset password
+                              </button>
+                              <button
+                                type="button"
+                                className="danger-button"
+                                disabled={accountBusy || employee.id === session.user.id}
+                                onClick={() => deleteEmployee(employee)}
+                              >
+                                Delete
+                              </button>
+                            </>
                           ) : null}
                         </div>
                       </form>
