@@ -173,10 +173,6 @@ function EmployeePortal({ onBackToRoles }) {
       })
   }, [submissions, dateFrom, dateTo, selectedTier, valueOrder])
 
-  const selectedSubmission = filteredSubmissions.find(
-    (submission) => String(submission.id) === String(selectedId),
-  )
-
   const handleLogin = async (event) => {
     event.preventDefault()
     setLoginError('')
@@ -420,32 +416,37 @@ function EmployeePortal({ onBackToRoles }) {
               <section className="panel submission-list" aria-label="Completed client profiles">
                 {filteredSubmissions.map((submission) => {
                   const evaluation = submission.payload?.evaluationSummary || {}
+                  const isExpanded = String(selectedId) === String(submission.id)
+                  const detailsId = `submission-details-${submission.id}`
                   return (
-                    <button
-                      type="button"
-                      className={`submission-row${String(selectedId) === String(submission.id) ? ' selected' : ''}`}
-                      key={submission.id}
-                      onClick={() => setSelectedId(
-                        String(selectedId) === String(submission.id) ? null : submission.id,
-                      )}
-                    >
-                      <span>
-                        <strong>{submission.company_name || 'Unnamed client'}</strong>
-                        <small>{submission.contact_name || 'No contact'} · {formatDate(submission.submitted_at || submission.created_at)}</small>
-                      </span>
-                      <span className="submission-tier">{evaluation.preliminaryTier || 'Tier unavailable'}</span>
-                      <strong>{formatCurrency(getKnownValue(submission))}</strong>
-                    </button>
+                    <div className="submission-item" key={submission.id}>
+                      <button
+                        type="button"
+                        className={`submission-row${isExpanded ? ' selected' : ''}`}
+                        aria-expanded={isExpanded}
+                        aria-controls={isExpanded ? detailsId : undefined}
+                        onClick={() => setSelectedId(isExpanded ? null : submission.id)}
+                      >
+                        <span>
+                          <strong>{submission.company_name || 'Unnamed client'}</strong>
+                          <small>{submission.contact_name || 'No contact'} · {formatDate(submission.submitted_at || submission.created_at)}</small>
+                        </span>
+                        <span className="submission-tier">{evaluation.preliminaryTier || 'Tier unavailable'}</span>
+                        <strong>{formatCurrency(getKnownValue(submission))}</strong>
+                        <span className="submission-toggle" aria-hidden="true">
+                          {isExpanded ? 'Hide details −' : 'View details +'}
+                        </span>
+                      </button>
+                      {isExpanded ? (
+                        <SubmissionDetails id={detailsId} submission={submission} />
+                      ) : null}
+                    </div>
                   )
                 })}
               </section>
             ) : (
               <section className="panel"><p>No completed assessments match these filters.</p></section>
             )}
-
-            {selectedSubmission ? (
-              <SubmissionDetails submission={selectedSubmission} />
-            ) : null}
 
             <section className="panel password-panel">
               <h2>Change your password</h2>
@@ -617,7 +618,7 @@ function EmployeePortal({ onBackToRoles }) {
   )
 }
 
-function SubmissionDetails({ submission }) {
+function SubmissionDetails({ id, submission }) {
   const payload = submission.payload || {}
   const profileFields = Object.entries(payload).filter(([key, value]) =>
     !['assessmentAnswers', 'verifiedAssessment', 'evaluationSummary', 'selectedServices', 'selectedAddonIds', 'recommendedAddonIds', 'submittedAt'].includes(key) &&
@@ -627,7 +628,7 @@ function SubmissionDetails({ submission }) {
   const evaluation = payload.evaluationSummary || {}
 
   return (
-    <section className="panel submission-details">
+    <section className="panel submission-details" id={id}>
       <h2>{submission.company_name || 'Client profile'}</h2>
       <p className="section-description">Submitted {formatDate(submission.submitted_at || submission.created_at)}</p>
       <h3>Client profile sheet</h3>

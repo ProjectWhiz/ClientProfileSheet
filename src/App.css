@@ -129,9 +129,14 @@
   gap: 0.5rem;
 }
 
+.submission-item {
+  display: grid;
+  gap: 0.5rem;
+}
+
 .submission-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.35fr) minmax(8rem, 0.3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.35fr) minmax(8rem, 0.3fr) auto;
   align-items: center;
   gap: 1rem;
   width: 100%;
@@ -159,6 +164,13 @@
 
 .submission-tier {
   color: var(--accent-deep);
+}
+
+.submission-toggle {
+  color: var(--accent-deep);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .submission-details h3,
