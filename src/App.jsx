@@ -253,7 +253,7 @@ function App() {
             <small>Start the readiness assessment and client profile sheet.</small>
           </button>
           <button type="button" className="role-choice-button" onClick={() => setPortalMode('employee')}>
-            <span>I'm an employee</span>
+            <span>I'm an affiliate</span>
             <small>Sign in to review completed client assessments and profiles.</small>
           </button>
         </section>
